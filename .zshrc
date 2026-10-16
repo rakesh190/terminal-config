@@ -78,7 +78,16 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 # Custom plugins may be added to ~/.oh-my-zsh/custom/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git)
+plugins=(
+  git
+  fzf                       # Ctrl-R fuzzy history, Ctrl-T file picker, Alt-C cd
+  zoxide                    # `z <partial-dir>` jumps to frequent directories
+  zsh-autosuggestions       # grey inline suggestions from history (→ to accept)
+  zsh-syntax-highlighting   # must stay last
+)
+
+# Extra completions (brew, docker, etc.) from zsh-completions
+fpath+=${ZSH_CUSTOM:-$ZSH/custom}/plugins/zsh-completions/src
 
 source $ZSH/oh-my-zsh.sh
 
